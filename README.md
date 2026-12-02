@@ -21,7 +21,7 @@ This plugin ensures your Material for MkDocs documentation is valid, consistent,
 | Rule Name | Severity | Description |
 |-----------|----------|-------------|
 | `material-admonition-types` | Error | Validates only supported admonition types (note, warning, tip, etc.) |
-| `material-admonition-indentation` | Error | Enforces 4-space indentation for admonition content |
+| `material-admonition-indentation` | Error | Requires admonition content to use an even number of spaces, 4 or more (4, 6, 8, ...) |
 | `material-admonition-empty` | Error | Detects admonitions with no content (forgot to indent) |
 | `material-admonition-empty-title` | Warning | Prevents empty title quotes in admonitions |
 | `material-content-tabs` | Error | Validates `===` delimiter syntax and tab structure |
@@ -35,6 +35,8 @@ This plugin ensures your Material for MkDocs documentation is valid, consistent,
 | `material-meta-tags` | Warning | Encourages proper page metadata for SEO and social features |
 | `material-mermaid-syntax` | Error | Validates Mermaid code blocks contain valid diagram syntax |
 | `material-footnotes-syntax` | Error | Validates footnotes have matching references and definitions |
+
+The Severity column does not change how a rule reports: by default, every rule reports as `error`. To get warnings, set the rule to `"warning"` in your `config` block (see [Configuration](#configuration)) or use another of [markdownlint's severity settings](https://github.com/DavidAnson/markdownlint#optionsconfig). Warnings need markdownlint 0.39.0 or later; earlier versions report them as errors.
 
 ## Installation & Usage
 
@@ -131,7 +133,7 @@ Each rule can be individually enabled/disabled or configured:
 A: Make sure you have `markdownlint` >= 0.30.0 installed as a peer dependency.
 
 **Q: Can I disable specific rules?**
-A: Yes! Set any rule to `false` in your config or use `"off"`.
+A: Yes! Set any rule to `false` in your config.
 
 **Q: Does this work with regular markdownlint (not CLI2)?**
 A: Yes, but markdownlint-cli2 is recommended for better performance and features.
