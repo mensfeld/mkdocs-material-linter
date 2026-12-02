@@ -36,7 +36,7 @@ This plugin ensures your Material for MkDocs documentation is valid, consistent,
 | `material-mermaid-syntax` | Error | Validates Mermaid code blocks contain valid diagram syntax |
 | `material-footnotes-syntax` | Error | Validates footnotes have matching references and definitions |
 
-The Severity column does not change how a rule reports: every rule reports as `error` unless you set it to `"warning"` in your `config` block (see [Configuration](#configuration)).
+The Severity column does not change how a rule reports: by default, every rule reports as `error`. To get warnings, set the rule to `"warning"` in your `config` block (see [Configuration](#configuration)) or use another of [markdownlint's severity settings](https://github.com/DavidAnson/markdownlint#optionsconfig). Warnings need markdownlint 0.39.0 or later; earlier versions report them as errors.
 
 ## Installation & Usage
 
