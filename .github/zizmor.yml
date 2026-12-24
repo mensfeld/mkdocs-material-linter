@@ -1,0 +1,7 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/).
+rules:
+  # The self-repository audit wants local actions referenced as `uses: $/...`,
+  # but this repo's Verify Action Pins workflow counts that form as an unpinned
+  # remote action. Local actions keep the `./` form until that changes.
+  self-repository:
+    disable: true
