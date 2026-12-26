@@ -174,6 +174,7 @@ function runSpecificRuleTests() {
     require('./rules/test-material-meta-tags'),
     require('./rules/test-material-mermaid-syntax'),
     require('./rules/test-material-footnotes-syntax'),
+    require('./rules/test-warning-tags'),
   ];
 
   // Run each test suite, summing the number of failing cases so callers can

@@ -1,5 +1,9 @@
 # mkdocs-material-linter changelog
 
+## 1.5.5 (Unreleased)
+
+- [Fix] `material-blank-lines-spacing` now reports as a warning under tag-based severity settings (e.g. `"warning": "warning"`) and is disabled by `"warning": false`, matching its Warning severity in the README
+
 ## 1.5.4 (2026-11-02)
 
 - [Fix] `material-code-block-syntax` and `material-blank-lines-spacing` no longer flag code fence examples nested inside a longer fence (e.g. a ` ``` ` block shown inside a ` ```` ` block). A fence now only closes with at least as many backticks as the one that opened it, matching CommonMark behavior ([#24](https://github.com/mensfeld/mkdocs-material-linter/issues/24))
