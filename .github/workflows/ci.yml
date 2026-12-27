@@ -67,7 +67,6 @@ jobs:
       run: npm ci
 
     - name: Test with sample markdown
-      if: matrix.node-version == '20.x'
       run: |
         cat << 'EOF' > test-ci.md
         # Test Document
@@ -82,7 +81,17 @@ jobs:
             Tab content here.
         EOF
 
-        npx markdownlint-cli2 test-ci.md --customRules ./index.js || echo "Expected errors found"
+        echo '{ "customRules": ["./index.js"] }' > test-ci.markdownlint-cli2.jsonc
+
+        # The linter has to fail, and it has to report the invalid admonition
+        if npx markdownlint-cli2 --config test-ci.markdownlint-cli2.jsonc test-ci.md > test-ci.log 2>&1; then
+          cat test-ci.log
+          echo "Expected the sample to have errors"
+          exit 1
+        fi
+
+        cat test-ci.log
+        grep -q 'material-admonition-types.*"invalid"' test-ci.log
 
   lint-docs:
     if: github.event.pull_request.draft != true
